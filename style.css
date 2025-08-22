@@ -1,0 +1,77 @@
+:root {
+  --bg: #0b1020;
+  --card: #131a2a;
+  --text: #e8edf7;
+  --muted: #9fb0cf;
+  --accent: #5bbcff;
+  --accent-2: #7ee787;
+  --danger: #ff6b6b;
+  --border: #27324a;
+  --shadow: 0 10px 30px rgba(0,0,0,0.25);
+}
+[data-theme="light"] {
+  --bg: #f6f8ff;
+  --card: #ffffff;
+  --text: #0b1020;
+  --muted: #4a5568;
+  --accent: #2563eb;
+  --accent-2: #059669;
+  --danger: #dc2626;
+  --border: #e5e7eb;
+  --shadow: 0 10px 25px rgba(0,0,0,0.08);
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  background: radial-gradient(1200px 800px at 20% 0%, rgba(91,188,255,0.15), transparent 60%),
+              radial-gradient(1000px 800px at 100% 0%, rgba(126,231,135,0.12), transparent 50%),
+              var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+.container { max-width: 1100px; margin: 0 auto; padding: 24px; }
+header { display:flex; align-items:center; justify-content:space-between; gap: 16px; margin-bottom: 20px; }
+.brand { display:flex; align-items:center; gap:12px; }
+.logo { width: 42px; height: 42px; border-radius: 12px; background: linear-gradient(135deg, var(--accent), var(--accent-2)); display:grid; place-items:center; color:white; font-weight: 800; box-shadow: var(--shadow); }
+.title { font-size: 24px; margin:0; }
+.muted { color: var(--muted); font-size: 14px; }
+.controls { display:flex; gap: 10px; flex-wrap: wrap; }
+.btn {
+  border: 1px solid var(--border); background: var(--card); color: var(--text);
+  padding: 10px 14px; border-radius: 12px; cursor: pointer; transition: transform .05s ease, background .2s ease;
+  box-shadow: var(--shadow); font-weight: 600;
+}
+.btn:hover { transform: translateY(-1px); }
+.btn.primary { background: linear-gradient(135deg, var(--accent), #89d4ff); color: #031026; border-color: transparent; }
+.btn.danger { background: linear-gradient(135deg, var(--danger), #ff9f9f); color: #260303; border-color: transparent; }
+.input, select {
+  background: var(--card); color: var(--text); border: 1px solid var(--border); padding: 10px 12px; border-radius: 12px;
+  outline: none; min-width: 200px; box-shadow: var(--shadow);
+}
+.grid { display:grid; grid-template-columns: 1.2fr .8fr; gap: 20px; }
+@media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+
+.card { background: rgba(255,255,255,0.04); border:1px solid var(--border); border-radius: 18px; padding: 16px; box-shadow: var(--shadow); backdrop-filter: blur(6px); }
+.card h3 { margin: 6px 0 10px; font-size: 18px; }
+
+.team-head { display:flex; align-items:center; justify-content:space-between; gap: 12px; margin-bottom: 12px; }
+.team-info { display:flex; align-items:center; gap: 12px; }
+.crest { width:56px; height:56px; border-radius: 16px; background: linear-gradient(135deg, var(--accent), var(--accent-2)); display:grid; place-items:center; color:white; font-weight:900; font-size: 18px; }
+
+.tag { display:inline-flex; align-items:center; gap:6px; border:1px solid var(--border); background: var(--card); padding: 6px 10px; border-radius: 999px; font-size: 12px; color: var(--muted); }
+
+.list { display:grid; gap: 10px; }
+.match {
+  display:grid; grid-template-columns: 1fr auto 1fr; gap:10px; align-items:center; padding: 10px; border:1px solid var(--border); border-radius: 12px; background: var(--card);
+}
+.match .date { font-size: 12px; color: var(--muted); }
+.match .teams { display:flex; align-items:center; gap:8px; justify-content:flex-end; }
+.match .teams span { font-weight: 700; }
+.match .vs { font-weight: 800; opacity: .7; }
+
+.live { display:flex; align-items:center; justify-content:space-between; gap: 12px; background: linear-gradient(135deg, rgba(91,188,255,0.12), rgba(126,231,135,0.12)); border: 1px dashed var(--border); padding: 14px; border-radius: 16px; animation: pulse 2s ease-in-out infinite; }
+.live .dot { width:8px; height:8px; border-radius:999px; background: var(--danger); box-shadow:0 0 0 6px rgba(255,107,107,0.18); }
+@keyframes pulse { 0%,100%{ filter: saturate(1);} 50%{ filter: saturate(1.35);} }
+
+footer { margin-top: 24px; text-align:center; color: var(--muted); font-size: 12px; }
